@@ -1,0 +1,156 @@
+{
+  "header": "TEST VALUES ONLY — fixed keys, nonces, salts and DEKs published for conformance testing (SPEC section 9). These values are public, must never be used as defaults, and must never be used to seal real payloads.",
+  "vectors": [
+    {
+      "name": "seal-basic-01",
+      "description": "Seal a small payload; fixed keys and nonces.",
+      "inputs": {
+        "sender_ed25519_seed_hex": "1111111111111111111111111111111111111111111111111111111111111111",
+        "sender_p256_scalar_hex": "1212121212121212121212121212121212121212121212121212121212121212",
+        "recipient_p256_scalar_hex": "2222222222222222222222222222222222222222222222222222222222222222",
+        "event_type": "test.vector",
+        "prev_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "created_at": "2026-12-08T00:00:00.000Z",
+        "ephemeral_p256_scalar_hex": "3333333333333333333333333333333333333333333333333333333333333333",
+        "salt_b64u": "QEFCQ0RFRkdISUpLTE1OTw",
+        "nonce_b64u": "UFFSU1RVVldYWVpb",
+        "wrap_nonce_b64u": "YGFiY2RlZmdoaWpr",
+        "dek_hex": "707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f",
+        "trace_id": "11111111-1111-4111-8111-111111111111",
+        "payload": {
+          "hello": "world",
+          "n": 1
+        }
+      },
+      "expected": {
+        "ciphertext": "gGG6Milt2UlvOEAOwoDdgH5C-I8tyjLAWm2mdvlGOUtWroT5mSBK",
+        "digest": "4e526bbf68513a89540bd49f78ae2e95e250c88f380d7827826c047e22f50caa",
+        "signature": "f00e0883e9604b8d80650160bfcfb53ec8c6c766ba65373af4f0439759ab170d4b5133f483d84168634f6aeef6e7dbd6cbc8b83f03581a57a120f1494e323a0c",
+        "seal_id": "sev2:envelope:4e526bbf68513a89540bd49f78ae2e95e250c88f380d7827826c047e22f50caa"
+      }
+    },
+    {
+      "name": "seal-empty-01",
+      "description": "Seal an empty payload {}.",
+      "inputs": {
+        "sender_ed25519_seed_hex": "1111111111111111111111111111111111111111111111111111111111111111",
+        "sender_p256_scalar_hex": "1212121212121212121212121212121212121212121212121212121212121212",
+        "recipient_p256_scalar_hex": "2222222222222222222222222222222222222222222222222222222222222222",
+        "event_type": "test.vector",
+        "prev_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "created_at": "2026-12-08T00:00:00.000Z",
+        "ephemeral_p256_scalar_hex": "3434343434343434343434343434343434343434343434343434343434343434",
+        "salt_b64u": "QUJDREVGR0hJSktMTU5PUA",
+        "nonce_b64u": "UVJTVFVWV1hZWltc",
+        "wrap_nonce_b64u": "YWJjZGVmZ2hpamts",
+        "dek_hex": "7172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f90",
+        "trace_id": "22222222-2222-4222-8222-222222222222",
+        "payload": {}
+      },
+      "expected": {
+        "ciphertext": "SAXeZC1dfi8HelD9wHZCcPdu",
+        "digest": "15252ddf67bd1d05e5d3ce38597985a97b16a64f772b8fb1f8d12ae1b7b157d8",
+        "signature": "aba8a2eac708d9efb58c9b52d907c946bed23136f1dd3083933c674981ec5d0331734ea1bcd2fc438ea85c27b5ed2fe3408a70afad43f0b25a7bbdc46f919602",
+        "seal_id": "sev2:envelope:15252ddf67bd1d05e5d3ce38597985a97b16a64f772b8fb1f8d12ae1b7b157d8"
+      }
+    },
+    {
+      "name": "seal-unicode-01",
+      "description": "Nested/unicode payload with an astral character key (U+1F600) and a BMP private-use key (U+E000) to exercise code-point key ordering, plus nested objects, arrays and non-ASCII values.",
+      "inputs": {
+        "sender_ed25519_seed_hex": "1111111111111111111111111111111111111111111111111111111111111111",
+        "sender_p256_scalar_hex": "1212121212121212121212121212121212121212121212121212121212121212",
+        "recipient_p256_scalar_hex": "2222222222222222222222222222222222222222222222222222222222222222",
+        "event_type": "test.vector",
+        "prev_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "created_at": "2026-12-08T00:00:00.000Z",
+        "ephemeral_p256_scalar_hex": "3535353535353535353535353535353535353535353535353535353535353535",
+        "salt_b64u": "QkNERUZHSElKS0xNTk9QUQ",
+        "nonce_b64u": "UlNUVVZXWFlaW1xd",
+        "wrap_nonce_b64u": "YmNkZWZnaGlqa2xt",
+        "dek_hex": "72737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f9091",
+        "trace_id": "33333333-3333-4333-8333-333333333333",
+        "payload": {
+          "": "bmp-private-use",
+          "😀": "astral-grinning-face",
+          "emoji": "🎉 party",
+          "nested": {
+            "z": [
+              1,
+              2,
+              {
+                "é": "e-acute",
+                "ß": "sharp-s"
+              }
+            ],
+            "a": true
+          },
+          "nullv": null
+        }
+      },
+      "expected": {
+        "ciphertext": "v4lHEICgo3obBAsdRvazjVuu5BKXqFGT_PIRyx5f4lm2wUyHg0b6XEWIvkEM_MErpPw_bJHOwOeUS19L5hfyiKwdcGYyWwHUnTfBnRA9-4fFFfI35DsbILKU8caeAA2wdyPUKuXmT4J2-rZPAveuAGhWJDGPQBmRvH7wnfMA0FgBTIO3CuTP2TZ8ddHX6kENwtnBkH0b5SYRmpiiNohDNIA84Xrb4Wc",
+        "digest": "ff6f6c7de378f9f95777f05cc58eb4cbfe2e7370ddb708b31bd665757ffc0c69",
+        "signature": "fc09c93ebedafda06bcafe9e1719ed70214809ba7514ac59ea70926960c1f47d127192c6df4ff98672597812b9016d6b528d10eeab1a0aaaa77dfa479443f308",
+        "seal_id": "sev2:envelope:ff6f6c7de378f9f95777f05cc58eb4cbfe2e7370ddb708b31bd665757ffc0c69"
+      }
+    },
+    {
+      "name": "seal-expiring-01",
+      "description": "Expiring envelope with expires_at in the future.",
+      "inputs": {
+        "sender_ed25519_seed_hex": "1111111111111111111111111111111111111111111111111111111111111111",
+        "sender_p256_scalar_hex": "1212121212121212121212121212121212121212121212121212121212121212",
+        "recipient_p256_scalar_hex": "2222222222222222222222222222222222222222222222222222222222222222",
+        "event_type": "test.vector",
+        "prev_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "created_at": "2026-12-08T00:00:00.000Z",
+        "ephemeral_p256_scalar_hex": "3636363636363636363636363636363636363636363636363636363636363636",
+        "salt_b64u": "Q0RFRkdISUpLTE1OT1BRUg",
+        "nonce_b64u": "U1RVVldYWVpbXF1e",
+        "wrap_nonce_b64u": "Y2RlZmdoaWprbG1u",
+        "dek_hex": "737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192",
+        "trace_id": "44444444-4444-4444-8444-444444444444",
+        "expires_at": "2030-01-01T00:00:00.000Z",
+        "payload": {
+          "lease": "abc-123",
+          "ttl": 300
+        }
+      },
+      "expected": {
+        "ciphertext": "PdC7CGJQu_yqLy1yiq005yJifSM3hCHMFxyLW5qc3BtXA7aa5Auz9cipnoU1",
+        "digest": "9290008a5c89b9e54a9da3791a0ad89bae86276ca5fcd12837527723b0c4317f",
+        "signature": "f62228b1643b61ff353ef9b0deedfe5deb923b0eed78299bbf73440070d939a5b8cbfe7e449bc1e68b1fc5361e38902040b67908bc98df6a9dc69e0ad64ceb02",
+        "seal_id": "sev2:envelope:9290008a5c89b9e54a9da3791a0ad89bae86276ca5fcd12837527723b0c4317f"
+      }
+    },
+    {
+      "name": "seal-chained-01",
+      "description": "Second envelope in a chain; prev_digest is seal-basic-01's digest.",
+      "inputs": {
+        "sender_ed25519_seed_hex": "1111111111111111111111111111111111111111111111111111111111111111",
+        "sender_p256_scalar_hex": "1212121212121212121212121212121212121212121212121212121212121212",
+        "recipient_p256_scalar_hex": "2222222222222222222222222222222222222222222222222222222222222222",
+        "event_type": "test.vector",
+        "prev_digest": "4e526bbf68513a89540bd49f78ae2e95e250c88f380d7827826c047e22f50caa",
+        "created_at": "2026-12-08T00:00:00.000Z",
+        "ephemeral_p256_scalar_hex": "3737373737373737373737373737373737373737373737373737373737373737",
+        "salt_b64u": "REVGR0hJSktMTU5PUFFSUw",
+        "nonce_b64u": "VFVWV1hZWltcXV5f",
+        "wrap_nonce_b64u": "ZGVmZ2hpamtsbW5v",
+        "dek_hex": "7475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f90919293",
+        "trace_id": "55555555-5555-4555-8555-555555555555",
+        "payload": {
+          "step": 2,
+          "note": "chained after seal-basic-01"
+        }
+      },
+      "expected": {
+        "ciphertext": "DDX22tkuOiU246dENVZBZzNCLcV1gJaO3mL5THCKzmC2RMHHncEpOkMvTzY815JvNh0TeEmLsfBMmMQ_jxtg",
+        "digest": "9be168b9364bb224cd7e2af5cf555eca374357e8266af5ad87022211fbf6b742",
+        "signature": "2567da998fefe0028c720c05d4392e7406b10f37c63c2a526f2c56f7eff130f8b7a10ca7e52af470606f2b2d6803ae2781e0fec55bda99fb5cf2b8218df37e0c",
+        "seal_id": "sev2:envelope:9be168b9364bb224cd7e2af5cf555eca374357e8266af5ad87022211fbf6b742"
+      }
+    }
+  ]
+}

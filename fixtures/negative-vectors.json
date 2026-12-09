@@ -1,0 +1,298 @@
+{
+  "header": "TEST VALUES ONLY — fixed keys, nonces, salts and DEKs published for conformance testing (SPEC section 9). These values are public, must never be used as defaults, and must never be used to seal real payloads.",
+  "vectors": [
+    {
+      "name": "tampered-ciphertext",
+      "description": "First character of the ciphertext changed.",
+      "tamper": "ciphertext[0] replaced with a different valid base64url character",
+      "expected_error": "digest_mismatch",
+      "envelope": {
+        "envelope_version": "2.0",
+        "trace_id": "99999999-9999-4999-8999-999999999999",
+        "event_type": "test.vector",
+        "prev_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "created_at": "2026-12-08T00:00:00.000Z",
+        "canonicalization": "drquinn-c14n-v1",
+        "encryption": {
+          "kem": "ECDH-P256-HKDF-SHA256-v1",
+          "aead": "AES-256-GCM",
+          "signature_algorithm": "ed25519",
+          "ephemeral_public_key": "BK58l1yICvo_p0JlCEM9Eq52prOvwWfk8h03yPqdG9bQd6vTnDTqU_9JRQCy2nSiP7_sEsuE8WmUY-ch2TUjQyg",
+          "salt": "RUZHSElKS0xNTk9QUVJTVA",
+          "nonce": "VVZXWFlaW1xdXl9g",
+          "wrap_nonce": "ZWZnaGlqa2xtbm9w",
+          "wrapped_dek": "Xe6DZL9Pj_CqbRcaDfxJ01hqpQkvtnV_MWaS1T2Ki-wk52xqZrk__Jozwh7-l0-q",
+          "sender_key_id": "ed25519-10ba682c8ad13513",
+          "recipient_key_id": "p256-6fc66a90486171ca"
+        },
+        "ciphertext": "B0mZ0-V8J9vQJYjtr74-EgkJiB7zZaFm_o9O-BP5FpmrdPg_DNbV",
+        "digest": "0f83b30228b1a4d67010cf6bc43966b19313b5f0196b2fab3d53c816c3e8cba2",
+        "signature": "ccf178dd1051da314b647e398ccd213ab5d9f737bc229fd7e58f679d37002846b441c1e649612cc028d9c9f495ea5a81b489c8a320b6e6403ed6babffe7e1009",
+        "seal_id": "sev2:envelope:0f83b30228b1a4d67010cf6bc43966b19313b5f0196b2fab3d53c816c3e8cba2"
+      },
+      "recipient_p256_scalar_hex": "2222222222222222222222222222222222222222222222222222222222222222",
+      "sender_ed25519_public_hex": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737"
+    },
+    {
+      "name": "wrong-recipient-key",
+      "description": "Envelope opened with a different recipient private key.",
+      "tamper": "recipient P-256 private key replaced (scalar 0x44 instead of 0x22)",
+      "expected_error": "unwrap_failed",
+      "envelope": {
+        "envelope_version": "2.0",
+        "trace_id": "99999999-9999-4999-8999-999999999999",
+        "event_type": "test.vector",
+        "prev_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "created_at": "2026-12-08T00:00:00.000Z",
+        "canonicalization": "drquinn-c14n-v1",
+        "encryption": {
+          "kem": "ECDH-P256-HKDF-SHA256-v1",
+          "aead": "AES-256-GCM",
+          "signature_algorithm": "ed25519",
+          "ephemeral_public_key": "BK58l1yICvo_p0JlCEM9Eq52prOvwWfk8h03yPqdG9bQd6vTnDTqU_9JRQCy2nSiP7_sEsuE8WmUY-ch2TUjQyg",
+          "salt": "RUZHSElKS0xNTk9QUVJTVA",
+          "nonce": "VVZXWFlaW1xdXl9g",
+          "wrap_nonce": "ZWZnaGlqa2xtbm9w",
+          "wrapped_dek": "Xe6DZL9Pj_CqbRcaDfxJ01hqpQkvtnV_MWaS1T2Ki-wk52xqZrk__Jozwh7-l0-q",
+          "sender_key_id": "ed25519-10ba682c8ad13513",
+          "recipient_key_id": "p256-6fc66a90486171ca"
+        },
+        "ciphertext": "A0mZ0-V8J9vQJYjtr74-EgkJiB7zZaFm_o9O-BP5FpmrdPg_DNbV",
+        "digest": "0f83b30228b1a4d67010cf6bc43966b19313b5f0196b2fab3d53c816c3e8cba2",
+        "signature": "ccf178dd1051da314b647e398ccd213ab5d9f737bc229fd7e58f679d37002846b441c1e649612cc028d9c9f495ea5a81b489c8a320b6e6403ed6babffe7e1009",
+        "seal_id": "sev2:envelope:0f83b30228b1a4d67010cf6bc43966b19313b5f0196b2fab3d53c816c3e8cba2"
+      },
+      "recipient_p256_scalar_hex": "4444444444444444444444444444444444444444444444444444444444444444",
+      "sender_ed25519_public_hex": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737"
+    },
+    {
+      "name": "wrong-sender-key",
+      "description": "Envelope verified against a different sender Ed25519 key.",
+      "tamper": "sender Ed25519 public key replaced (seed 0x66 instead of 0x11)",
+      "expected_error": "signature_invalid",
+      "envelope": {
+        "envelope_version": "2.0",
+        "trace_id": "99999999-9999-4999-8999-999999999999",
+        "event_type": "test.vector",
+        "prev_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "created_at": "2026-12-08T00:00:00.000Z",
+        "canonicalization": "drquinn-c14n-v1",
+        "encryption": {
+          "kem": "ECDH-P256-HKDF-SHA256-v1",
+          "aead": "AES-256-GCM",
+          "signature_algorithm": "ed25519",
+          "ephemeral_public_key": "BK58l1yICvo_p0JlCEM9Eq52prOvwWfk8h03yPqdG9bQd6vTnDTqU_9JRQCy2nSiP7_sEsuE8WmUY-ch2TUjQyg",
+          "salt": "RUZHSElKS0xNTk9QUVJTVA",
+          "nonce": "VVZXWFlaW1xdXl9g",
+          "wrap_nonce": "ZWZnaGlqa2xtbm9w",
+          "wrapped_dek": "Xe6DZL9Pj_CqbRcaDfxJ01hqpQkvtnV_MWaS1T2Ki-wk52xqZrk__Jozwh7-l0-q",
+          "sender_key_id": "ed25519-10ba682c8ad13513",
+          "recipient_key_id": "p256-6fc66a90486171ca"
+        },
+        "ciphertext": "A0mZ0-V8J9vQJYjtr74-EgkJiB7zZaFm_o9O-BP5FpmrdPg_DNbV",
+        "digest": "0f83b30228b1a4d67010cf6bc43966b19313b5f0196b2fab3d53c816c3e8cba2",
+        "signature": "ccf178dd1051da314b647e398ccd213ab5d9f737bc229fd7e58f679d37002846b441c1e649612cc028d9c9f495ea5a81b489c8a320b6e6403ed6babffe7e1009",
+        "seal_id": "sev2:envelope:0f83b30228b1a4d67010cf6bc43966b19313b5f0196b2fab3d53c816c3e8cba2"
+      },
+      "recipient_p256_scalar_hex": "2222222222222222222222222222222222222222222222222222222222222222",
+      "sender_ed25519_public_hex": "34b4d9043156cb6dcf0beb0a2949b7559c940d2bcb6dbe8c53a9b30278e3a746"
+    },
+    {
+      "name": "broken-chain",
+      "description": "Caller supplies a predecessor digest that does not match prev_digest.",
+      "tamper": "expected_prev_digest supplied as 64 'f' characters instead of GENESIS_DIGEST",
+      "expected_error": "chain_break",
+      "envelope": {
+        "envelope_version": "2.0",
+        "trace_id": "99999999-9999-4999-8999-999999999999",
+        "event_type": "test.vector",
+        "prev_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "created_at": "2026-12-08T00:00:00.000Z",
+        "canonicalization": "drquinn-c14n-v1",
+        "encryption": {
+          "kem": "ECDH-P256-HKDF-SHA256-v1",
+          "aead": "AES-256-GCM",
+          "signature_algorithm": "ed25519",
+          "ephemeral_public_key": "BK58l1yICvo_p0JlCEM9Eq52prOvwWfk8h03yPqdG9bQd6vTnDTqU_9JRQCy2nSiP7_sEsuE8WmUY-ch2TUjQyg",
+          "salt": "RUZHSElKS0xNTk9QUVJTVA",
+          "nonce": "VVZXWFlaW1xdXl9g",
+          "wrap_nonce": "ZWZnaGlqa2xtbm9w",
+          "wrapped_dek": "Xe6DZL9Pj_CqbRcaDfxJ01hqpQkvtnV_MWaS1T2Ki-wk52xqZrk__Jozwh7-l0-q",
+          "sender_key_id": "ed25519-10ba682c8ad13513",
+          "recipient_key_id": "p256-6fc66a90486171ca"
+        },
+        "ciphertext": "A0mZ0-V8J9vQJYjtr74-EgkJiB7zZaFm_o9O-BP5FpmrdPg_DNbV",
+        "digest": "0f83b30228b1a4d67010cf6bc43966b19313b5f0196b2fab3d53c816c3e8cba2",
+        "signature": "ccf178dd1051da314b647e398ccd213ab5d9f737bc229fd7e58f679d37002846b441c1e649612cc028d9c9f495ea5a81b489c8a320b6e6403ed6babffe7e1009",
+        "seal_id": "sev2:envelope:0f83b30228b1a4d67010cf6bc43966b19313b5f0196b2fab3d53c816c3e8cba2"
+      },
+      "recipient_p256_scalar_hex": "2222222222222222222222222222222222222222222222222222222222222222",
+      "sender_ed25519_public_hex": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737",
+      "expected_prev_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "name": "bad-version",
+      "description": "Envelope version is 1.0, not 2.0.",
+      "tamper": "envelope_version changed from '2.0' to '1.0'",
+      "expected_error": "unsupported_version",
+      "envelope": {
+        "envelope_version": "1.0",
+        "trace_id": "99999999-9999-4999-8999-999999999999",
+        "event_type": "test.vector",
+        "prev_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "created_at": "2026-12-08T00:00:00.000Z",
+        "canonicalization": "drquinn-c14n-v1",
+        "encryption": {
+          "kem": "ECDH-P256-HKDF-SHA256-v1",
+          "aead": "AES-256-GCM",
+          "signature_algorithm": "ed25519",
+          "ephemeral_public_key": "BK58l1yICvo_p0JlCEM9Eq52prOvwWfk8h03yPqdG9bQd6vTnDTqU_9JRQCy2nSiP7_sEsuE8WmUY-ch2TUjQyg",
+          "salt": "RUZHSElKS0xNTk9QUVJTVA",
+          "nonce": "VVZXWFlaW1xdXl9g",
+          "wrap_nonce": "ZWZnaGlqa2xtbm9w",
+          "wrapped_dek": "Xe6DZL9Pj_CqbRcaDfxJ01hqpQkvtnV_MWaS1T2Ki-wk52xqZrk__Jozwh7-l0-q",
+          "sender_key_id": "ed25519-10ba682c8ad13513",
+          "recipient_key_id": "p256-6fc66a90486171ca"
+        },
+        "ciphertext": "A0mZ0-V8J9vQJYjtr74-EgkJiB7zZaFm_o9O-BP5FpmrdPg_DNbV",
+        "digest": "0f83b30228b1a4d67010cf6bc43966b19313b5f0196b2fab3d53c816c3e8cba2",
+        "signature": "ccf178dd1051da314b647e398ccd213ab5d9f737bc229fd7e58f679d37002846b441c1e649612cc028d9c9f495ea5a81b489c8a320b6e6403ed6babffe7e1009",
+        "seal_id": "sev2:envelope:0f83b30228b1a4d67010cf6bc43966b19313b5f0196b2fab3d53c816c3e8cba2"
+      },
+      "recipient_p256_scalar_hex": "2222222222222222222222222222222222222222222222222222222222222222",
+      "sender_ed25519_public_hex": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737"
+    },
+    {
+      "name": "unknown-kem",
+      "description": "KEM is the reserved (unimplemented) X25519 id.",
+      "tamper": "encryption.kem changed to 'X25519-HKDF-SHA256-v1'",
+      "expected_error": "malformed_envelope",
+      "envelope": {
+        "envelope_version": "2.0",
+        "trace_id": "99999999-9999-4999-8999-999999999999",
+        "event_type": "test.vector",
+        "prev_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "created_at": "2026-12-08T00:00:00.000Z",
+        "canonicalization": "drquinn-c14n-v1",
+        "encryption": {
+          "kem": "X25519-HKDF-SHA256-v1",
+          "aead": "AES-256-GCM",
+          "signature_algorithm": "ed25519",
+          "ephemeral_public_key": "BK58l1yICvo_p0JlCEM9Eq52prOvwWfk8h03yPqdG9bQd6vTnDTqU_9JRQCy2nSiP7_sEsuE8WmUY-ch2TUjQyg",
+          "salt": "RUZHSElKS0xNTk9QUVJTVA",
+          "nonce": "VVZXWFlaW1xdXl9g",
+          "wrap_nonce": "ZWZnaGlqa2xtbm9w",
+          "wrapped_dek": "Xe6DZL9Pj_CqbRcaDfxJ01hqpQkvtnV_MWaS1T2Ki-wk52xqZrk__Jozwh7-l0-q",
+          "sender_key_id": "ed25519-10ba682c8ad13513",
+          "recipient_key_id": "p256-6fc66a90486171ca"
+        },
+        "ciphertext": "A0mZ0-V8J9vQJYjtr74-EgkJiB7zZaFm_o9O-BP5FpmrdPg_DNbV",
+        "digest": "0f83b30228b1a4d67010cf6bc43966b19313b5f0196b2fab3d53c816c3e8cba2",
+        "signature": "ccf178dd1051da314b647e398ccd213ab5d9f737bc229fd7e58f679d37002846b441c1e649612cc028d9c9f495ea5a81b489c8a320b6e6403ed6babffe7e1009",
+        "seal_id": "sev2:envelope:0f83b30228b1a4d67010cf6bc43966b19313b5f0196b2fab3d53c816c3e8cba2"
+      },
+      "recipient_p256_scalar_hex": "2222222222222222222222222222222222222222222222222222222222222222",
+      "sender_ed25519_public_hex": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737"
+    },
+    {
+      "name": "expired-envelope",
+      "description": "Envelope whose expires_at is in the past.",
+      "tamper": "expires_at set to 2020-01-01T01:00:00.000Z (long past)",
+      "expected_error": "expired_envelope",
+      "envelope": {
+        "envelope_version": "2.0",
+        "trace_id": "88888888-8888-4888-8888-888888888888",
+        "event_type": "test.vector",
+        "prev_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "created_at": "2020-01-01T00:00:00.000Z",
+        "canonicalization": "drquinn-c14n-v1",
+        "encryption": {
+          "kem": "ECDH-P256-HKDF-SHA256-v1",
+          "aead": "AES-256-GCM",
+          "signature_algorithm": "ed25519",
+          "ephemeral_public_key": "BG6Ouy6Wn7U7IwHEzimnyHCG2rDVVdrbWa3pY_8paftoUiIYU9JbHtEdAlwIpjRm4Trb02cfpoKoCMI5C0iiuPA",
+          "salt": "RkdISUpLTE1OT1BRUlNUVQ",
+          "nonce": "VldYWVpbXF1eX2Bh",
+          "wrap_nonce": "ZmdoaWprbG1ub3Bx",
+          "wrapped_dek": "6JGZ3l4rh7-D6f6tTcTVAlNRMyg5XW_5rt1Fs3BlX35N5wC7R_6Nx3SPhgR6GQzx",
+          "sender_key_id": "ed25519-10ba682c8ad13513",
+          "recipient_key_id": "p256-6fc66a90486171ca"
+        },
+        "ciphertext": "HnGkBeHcfqTkVivfmVNYQTOQFuwuOpCJo1hNxZBAMVSdWc9qxpbg",
+        "expires_at": "2020-01-01T01:00:00.000Z",
+        "digest": "48691f8448224074d26e83a00de6664340a59d3fb699dc0dd67c05bf66e3adc3",
+        "signature": "887b2c770c29bf26f6962892841c83dfe90a3abfddf0844e9b7e451bb8038a347340b9ca0c854fa56584d2d859cd1f3f1c0fd13f0c79c136c4832f79a1313406",
+        "seal_id": "sev2:envelope:48691f8448224074d26e83a00de6664340a59d3fb699dc0dd67c05bf66e3adc3"
+      },
+      "recipient_p256_scalar_hex": "2222222222222222222222222222222222222222222222222222222222222222",
+      "sender_ed25519_public_hex": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737"
+    },
+    {
+      "name": "non-canonical-plaintext",
+      "description": "Decrypted plaintext is valid JSON but not canonical (keys unsorted).",
+      "tamper": "plaintext sealed as the raw bytes {\"b\":1,\"a\":2} instead of canonical {\"a\":2,\"b\":1}",
+      "expected_error": "plaintext_not_canonical",
+      "envelope": {
+        "envelope_version": "2.0",
+        "trace_id": "77777777-7777-4777-8777-777777777777",
+        "event_type": "test.vector",
+        "prev_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "created_at": "2026-12-08T00:00:00.000Z",
+        "canonicalization": "drquinn-c14n-v1",
+        "encryption": {
+          "kem": "ECDH-P256-HKDF-SHA256-v1",
+          "aead": "AES-256-GCM",
+          "signature_algorithm": "ed25519",
+          "ephemeral_public_key": "BIv7Xa3A4epsUIqK_BQ_rA4FcO2h9yCYSCifQj0CMW8eTJmKHJWAV3N9ZzucdKUAljkTLMuIxjX7Eq7Nu41NOi4",
+          "salt": "R0hJSktMTU5PUFFSU1RVVg",
+          "nonce": "V1hZWltcXV5fYGFi",
+          "wrap_nonce": "Z2hpamtsbW5vcHFy",
+          "wrapped_dek": "C3IcW9SHMVtfhBBqzpB-Lo9UCA3rkkxMDzHdCHrTizuT6NIN8ix-ve4_ncIW53ar",
+          "sender_key_id": "ed25519-10ba682c8ad13513",
+          "recipient_key_id": "p256-6fc66a90486171ca"
+        },
+        "ciphertext": "8nugZlgJVamgfJS7mE4Qp2LXluunHop9ABHb80Q",
+        "digest": "cbb5ecb6cba0d0768d2fcc573e02b1cab393d861e8ad5f1d8f7c1a449fa9271d",
+        "signature": "de9f5957e10c3e03fa801721197545636956a49abfb22cd79f9f98519a0b6ae2b02f3fac5bd28be9314c3f3f354c6ba12deda6280674402c40ca1c2b40e6630d",
+        "seal_id": "sev2:envelope:cbb5ecb6cba0d0768d2fcc573e02b1cab393d861e8ad5f1d8f7c1a449fa9271d"
+      },
+      "recipient_p256_scalar_hex": "2222222222222222222222222222222222222222222222222222222222222222",
+      "sender_ed25519_public_hex": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737"
+    },
+    {
+      "name": "payload-and-ciphertext",
+      "description": "v1 payload field present alongside ciphertext.",
+      "tamper": "payload field added to a valid v2 envelope",
+      "expected_error": "malformed_envelope",
+      "envelope": {
+        "envelope_version": "2.0",
+        "trace_id": "99999999-9999-4999-8999-999999999999",
+        "event_type": "test.vector",
+        "prev_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "created_at": "2026-12-08T00:00:00.000Z",
+        "canonicalization": "drquinn-c14n-v1",
+        "encryption": {
+          "kem": "ECDH-P256-HKDF-SHA256-v1",
+          "aead": "AES-256-GCM",
+          "signature_algorithm": "ed25519",
+          "ephemeral_public_key": "BK58l1yICvo_p0JlCEM9Eq52prOvwWfk8h03yPqdG9bQd6vTnDTqU_9JRQCy2nSiP7_sEsuE8WmUY-ch2TUjQyg",
+          "salt": "RUZHSElKS0xNTk9QUVJTVA",
+          "nonce": "VVZXWFlaW1xdXl9g",
+          "wrap_nonce": "ZWZnaGlqa2xtbm9w",
+          "wrapped_dek": "Xe6DZL9Pj_CqbRcaDfxJ01hqpQkvtnV_MWaS1T2Ki-wk52xqZrk__Jozwh7-l0-q",
+          "sender_key_id": "ed25519-10ba682c8ad13513",
+          "recipient_key_id": "p256-6fc66a90486171ca"
+        },
+        "ciphertext": "A0mZ0-V8J9vQJYjtr74-EgkJiB7zZaFm_o9O-BP5FpmrdPg_DNbV",
+        "digest": "0f83b30228b1a4d67010cf6bc43966b19313b5f0196b2fab3d53c816c3e8cba2",
+        "signature": "ccf178dd1051da314b647e398ccd213ab5d9f737bc229fd7e58f679d37002846b441c1e649612cc028d9c9f495ea5a81b489c8a320b6e6403ed6babffe7e1009",
+        "seal_id": "sev2:envelope:0f83b30228b1a4d67010cf6bc43966b19313b5f0196b2fab3d53c816c3e8cba2",
+        "payload": {
+          "hello": "world"
+        }
+      },
+      "recipient_p256_scalar_hex": "2222222222222222222222222222222222222222222222222222222222222222",
+      "sender_ed25519_public_hex": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737"
+    }
+  ]
+}

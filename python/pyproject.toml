@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sovereign-envelope"
+version = "2.0.0"
+description = "Sovereign Envelope v2 — Python reference implementation (SPEC 2.0)"
+readme = { text = "See ../README.md", content-type = "text/markdown" }
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+dependencies = ["cryptography>=42"]
+
+[project.scripts]
+sev = "sovereign_envelope.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["sovereign_envelope*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
