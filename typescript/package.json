@@ -1,0 +1,19 @@
+{
+  "name": "sovereign-envelope",
+  "version": "2.0.0",
+  "description": "Sovereign Envelope v2 — TypeScript reference implementation (SPEC 2.0)",
+  "type": "module",
+  "license": "Apache-2.0",
+  "bin": {
+    "sev": "./src/cli.ts"
+  },
+  "scripts": {
+    "test": "tsx --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}
