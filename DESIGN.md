@@ -456,6 +456,13 @@ Definitions, exact:
 - **Header object** (for AAD): the envelope with `ciphertext`,
   `digest`, `signature`, and `seal_id` removed. If `expires_at`
   is absent, it is absent from the header object too (c14n rule).
+  Exception (spec correction 2026-12-09, deviation D1): the DEK
+  wrap uses AAD = canonical bytes of the header object with the
+  `wrapped_dek` field removed from the `encryption` object,
+  because the full header contains the wrap output itself and
+  is uncomputable as a wrap AAD. The payload encryption uses
+  the full header AAD. `wrapped_dek` remains bound by the digest
+  (checked before any unwrap) and by the payload AAD.
 - **AAD** = `canonical_bytes(header object)`.
 - **Body object** (for the digest): the envelope with `digest`,
   `signature`, and `seal_id` removed — i.e. header object plus
@@ -1302,6 +1309,17 @@ kept here so a future reader can see what was rejected and why:
     A PKI is a separate design problem.
 12. **The status-generator lesson is a rule, not a note.**
     Counts are observed, never derived by subtraction (§4).
+13. **Spec correction 2026-12-09 (deviation D1).** As first
+    written, §6.5/§6.2 defined the DEK-wrap AAD as the full
+    header, which contains `wrapped_dek` — the output of the
+    wrap itself. The builder caught the circularity during
+    implementation (it is uncomputable, not a matter of taste),
+    resolved it identically in both implementations (wrap AAD =
+    header minus `wrapped_dek`; payload AAD = full header),
+    and the spec was corrected to state that explicitly rather
+    than leaving the deviation open. No security property
+    changed: `wrapped_dek` is still bound by the digest and by
+    the payload AAD.
 
 ## Appendix A. Worked shape of a seal/open round trip
 

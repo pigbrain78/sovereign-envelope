@@ -10,3 +10,4 @@ keys*.pem
 .env
 demo/keys/
 .DS_Store
+demo/*.jsonl

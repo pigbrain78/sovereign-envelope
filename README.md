@@ -174,14 +174,14 @@ error for every negative vector.
   past envelopes sealed to that key. Rotate on a schedule and on
   any suspected compromise (`DESIGN.md` §7.3, §8.3).
 
-## Known deviation from SPEC.md as written (D1)
+## Known deviation from SPEC.md as written (D1) — resolved by spec correction 2026-12-09
 
-`SPEC.md` §5 defines the header object H as containing the
-`encryption` object including `wrapped_dek`, and §6.2 step 3 wraps
+`SPEC.md` §5 as first written defined the header object H as containing the
+`encryption` object including `wrapped_dek`, and §6.2 step 3 wrapped
 the DEK with AAD = H. AAD containing the wrap output is
-uncomputable — the spec as written is circular on this point, and
-`DESIGN.md` §6.5 repeats the same definition. The reference
-implementations resolve it in the minimal way that preserves every
+uncomputable — the spec as written was circular on this point, and
+`DESIGN.md` §6.5 repeated the same definition. The reference
+implementations resolved it in the minimal way that preserves every
 security property: the DEK wrap uses AAD = canonical bytes of the
 header with the `wrapped_dek` field removed; the payload encryption
 uses AAD = canonical bytes of the full header H (including
@@ -190,8 +190,9 @@ before any unwrap) and by the payload AAD, so tampering with it is
 detected at the digest step. This resolution is pinned by the test
 vectors — both implementations agree byte-for-byte — and is
 documented identically in the code (`envelope.py` / `envelope.ts`
-headers). `SPEC.md` and `DESIGN.md` were not silently changed; a
-future spec revision should state the wrap AAD explicitly.
+headers). The spec has now been corrected to state the wrap AAD
+explicitly (`SPEC.md` §5–§6.2, `DESIGN.md` §6.5 and decision log
+item 13), so D1 is closed, not open.
 
 ## Layout
 

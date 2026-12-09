@@ -94,6 +94,16 @@ Let `E` be the envelope object.
 - **Header object** `H` = `E` with `ciphertext`, `digest`,
   `signature`, and `seal_id` removed.
 - **AAD** = `cbytes(H)`.
+- **Wrap AAD** (spec correction 2026-12-09, deviation D1): the DEK
+  wrap in §6.2 step 3 uses AAD = `cbytes(H)` with the
+  `wrapped_dek` field removed from the `encryption` object.
+  The spec as first written defined the wrap AAD as the full
+  header H, which contains `wrapped_dek` — the output of the
+  wrap itself — and is therefore uncomputable. The payload
+  encryption in §6.2 step 4 uses the full AAD as defined above.
+  `wrapped_dek` remains bound by the digest (verified before
+  any unwrap, §7.2 step 4) and by the payload AAD, so tampering
+  with it is detected at the digest step.
 - **Body object** `B` = `E` with `digest`, `signature`, and
   `seal_id` removed (i.e. `H` plus `ciphertext`).
 - **Digest** = `hex(SHA-256(cbytes(B)))`.
@@ -132,12 +142,14 @@ e_pub)`; recipient's P-256 identity public key `R_pub`;
    `KEK = HMAC-SHA256(PRK, info || 0x01)` truncated to 32 bytes.
 3. `DEK`: 32 fresh random bytes (seal time). Wrap:
    `wrapped_dek = AES-256-GCM-Encrypt(KEK, wrap_nonce, DEK,
-   AAD)`; unwrap: `DEK = AES-256-GCM-Decrypt(KEK, wrap_nonce,
-   wrapped_dek, AAD)`. AAD is §5's AAD.
+   AAD_wrap)`; unwrap: `DEK = AES-256-GCM-Decrypt(KEK, wrap_nonce,
+   wrapped_dek, AAD_wrap)`. `AAD_wrap` is the wrap AAD defined
+   in §5 (header with `wrapped_dek` removed). Do NOT use the
+   full header AAD here — it contains the wrap output (D1).
 4. Payload: `ciphertext = AES-256-GCM-Encrypt(DEK, nonce,
    cbytes(payload), AAD)`; open:
    `plaintext_bytes = AES-256-GCM-Decrypt(DEK, nonce,
-   ciphertext, AAD)`.
+   ciphertext, AAD)`. `AAD` here is the full header AAD (§5).
 
 AES-256-GCM: 256-bit key, 96-bit nonce, 128-bit tag, tag
 appended to the ciphertext. Nonces are random per envelope;
