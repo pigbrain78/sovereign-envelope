@@ -1,0 +1,12 @@
+# .gitignore — Sovereign Envelope v2
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.sqlite3*
+node_modules/
+typescript/dist/
+.secure_vault/
+keys*.pem
+.env
+demo/keys/
+.DS_Store

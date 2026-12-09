@@ -1,0 +1,24 @@
+{
+  "envelope_version": "2.0",
+  "trace_id": "7237d108-ad7a-430b-85a7-f94d199c28d3",
+  "event_type": "demo.typescript-to-python",
+  "prev_digest": "0a6b771f629f4582c06b8a38c96bc4a5668a9f77fea90fb36b65149dfef70450",
+  "created_at": "2026-12-09T04:09:44.088Z",
+  "canonicalization": "drquinn-c14n-v1",
+  "encryption": {
+    "kem": "ECDH-P256-HKDF-SHA256-v1",
+    "aead": "AES-256-GCM",
+    "signature_algorithm": "ed25519",
+    "ephemeral_public_key": "BGERyxlcC8s4ALi2Fo9fnYK4UD9L5O0p75oe31vW3fad9erAkPqBUIP_p1FJGAvtgOWIZ1bS0WBRGXFbe9yL6B8",
+    "salt": "pHHToEKt1mFfz1PJVg-Nig",
+    "nonce": "JeJFED1iTeNCApGH",
+    "wrap_nonce": "q3e4en0hzDzpXYme",
+    "wrapped_dek": "c5MB6-6qQ04m1WzEAOy4V7Zx0__vJHW7TgFQVza01udETMjcQwpNc7bIIoo3Ru64",
+    "sender_key_id": "ed25519-3b928633e6637440",
+    "recipient_key_id": "p256-063f8732b8956254"
+  },
+  "ciphertext": "iT2MAwwJadiMgpT_RBsTPf07tvJIwdR1-jix9eC7b_ZLyEHTitDUM5zQ8u4wV_cYU_Tq0E94cPbmfwfSIee6LrlwlpfUE41HCKk",
+  "digest": "23f897ce9dcce35a0f7d0476daaca2316003af0088db5bdce03b153a68113d7e",
+  "signature": "c0868926ffb27bd6d50796aadaebb613493e31dd043cd20a959d5b8122585de703e8407ee92b9e198502f363574a73220bc1fdabe89583a2d3b9f47aef25cc01",
+  "seal_id": "sev2:envelope:23f897ce9dcce35a0f7d0476daaca2316003af0088db5bdce03b153a68113d7e"
+}
