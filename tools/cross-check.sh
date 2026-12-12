@@ -8,6 +8,10 @@
 #   4. A mixed chain (Python, TypeScript, Python) verifies under both,
 #      with the same broken_at on a tampered copy.
 #   5. Negative vectors fail identically in both implementations.
+#   6. EXPERIMENTAL hybrid stanza (HPKE-inspired X25519+ML-KEM-768;
+#      not RFC 9180 HPKE, not X-Wing) cross-seals/opens both ways.
+#      Its shared vectors are opened by both suites in step 0
+#      (TypeScript also reproduces them byte-for-byte).
 #
 # COUNT RULE (learned from the v1 status-generator bug): counts are
 # observed directly from the test runners; a parse failure FAILS the
@@ -171,4 +175,12 @@ print(py['broken_at'])
 [ -n "$TAMPERED" ] || fail "could not read tampered-chain broken_at"
 echo "mixed chain: verified under both; tampered copy broken_at=$TAMPERED under both"
 
-echo "CROSS-CHECK PASS: pytest $PYTEST_PASSED passed; node:test $NODE_PASSED passed; positive vectors $PY_VEC; negative vectors $PY_NEG; cross-seal 2/2; mixed chain broken_at=$TAMPERED (both)"
+# --- 5. Experimental hybrid stanza: live cross-seal both directions. ---
+echo "== experimental hybrid stanza (HPKE-inspired, not RFC 9180/X-Wing) =="
+"$VPY" python/hybrid_demo.py > "$WORK/hybrid-demo.log" 2>&1 \
+  || { cat "$WORK/hybrid-demo.log" >&2; fail "hybrid demo failed"; }
+grep -q '^HYBRID DEMO OK' "$WORK/hybrid-demo.log" \
+  || fail "hybrid demo did not report HYBRID DEMO OK"
+echo "hybrid stanza: Python->TypeScript OK, TypeScript->Python OK"
+
+echo "CROSS-CHECK PASS: pytest $PYTEST_PASSED passed; node:test $NODE_PASSED passed; positive vectors $PY_VEC; negative vectors $PY_NEG; cross-seal 2/2; mixed chain broken_at=$TAMPERED (both); hybrid cross-seal 2/2"

@@ -9,5 +9,9 @@ typescript/dist/
 keys*.pem
 .env
 demo/keys/
+demo/hybrid-keys/
+hybrid-identity.json
+**/hybrid-identity.json
+.npm/
 .DS_Store
 demo/*.jsonl

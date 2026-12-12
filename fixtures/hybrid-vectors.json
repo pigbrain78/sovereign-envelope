@@ -1,0 +1,121 @@
+{
+  "_warning": "TEST VALUES ONLY. Published fixed keys/randomness for the EXPERIMENTAL HPKE-inspired hybrid stanza (not RFC 9180 HPKE, not X-Wing). Never use as defaults; production code never reads this file.",
+  "recipient": {
+    "x25519_private_hex": "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f",
+    "mlkem768_seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+    "public": {
+      "x25519_public_b64u": "2J47rXlDfb7Z-ENBgwT0YP8Fx_6B_kqVd6gEy5Nn_2Y",
+      "mlkem768_public_b64u": "KYqhDUI8jdoGnQK8WebN8DoJa4s9pMq5uAykoUkHZyzO8exPryNKC8W36dRz8rMTOzsmodF1y2engFkZaZwC92UxuZxfiRgHBLtMpFNcW4lyZ5xmCgfF5RS4cAnIYuuPUVdpXvs_xAqd72uBwcwCokmuTwlK0Nm9NIXBwcaAgFIKfIxjIDLO5zgVTlxRdsB9pWAkd2pDD-durPZlo_e4MhAiFbyC8Qk5yDVXBDNqj6wdgeS7BIWqXXx01rWbvlxelyoNi6xBG1W11VV81oChqPcbTrhrxIyaBQlzGlS9nXKQsnlj5DctybGZz9ysCwGs0opiOVES5MQ2SNYixIyCNNAUQOjMN2ySfyOlr8msBHTGYidOQkUlyFUuzjs_4mUW3pAbx9UVveiVWOYmyVyAuTNC-AEABPOebGyUhxxeNEyrOWbINfmpalmv0xxAKGs4scGnhHC6uUdRiTRFPOhnNqkZ8fWm1RCob1RU_DmAy1x2W9K9X3s2sUENZjXIzrR8TdoNdqKOrJOcccMCSASGbHFiZlhEIWPCwiEX5QrO_OY3iphWUjAqTvDCzgzHFrd5bitrLjd336GsPaJZoxtam1MPjLY4qBpirDAYSauvlacwG9owBokJv9t-Z9vMuzilVRolsaOg9oV0itV1PYiA8AFsYnSGFmOExVcf4jZZADZNA4MR4th12zZmhpMrXsYCQwo2noem71wzh4ZleCW9TAV6zrkj6wk15pBeY7TO1_gIV6dz3WSxUNJmEuqawSBS2yAXvxhDzLSzKBtpDccorfqFwAKBuOPAkoczX4VrT8KJL2mi9XkhraAZFMQJiGYtV3aWYqeGNRubZkk9q3lZTZht4hANZboP9OpYuBU40kpENaJY-sJUBKp_QfZYsThQZeFY3LYBFXMnIPQEWaqsFeQGlTqQrFKZfRzNBwBg78ZdueZTNURn-tVuxxPIbnVAxCOs8mafUvpvSsaIjYce8-hHwCmoqvu5LheySqB5sfQZumF1tEKvsRkJ1KVrcKAzWyhzkhiqfJNI4sPC8-s9FaQeZBfA3ZS_6yFBmzEae7E6GAu-gzIYqaaxdEfMhfIlhZWHpzB3BJrLz9RNDwJUOOFdFTgnDVhuG_gxkqlFnPY8DpcvhSl2eYMezxIVCYUcuDQPbxB7D6Gg79GzaoGJvAhcT1y3hOVT9BuRj4A5fOGVb3hb7jd8qaqL5pmK2jDCa3w9jGtVJUzJYgOyDEKu4KxOHrtAjkmp4_h50KsHhetwJUJdEwWiKZwBXhINFjsOGUlM5XJT0CRtGCdFy4GXq3Q4s8G7eXK-xaMG66NWeFXAFGmf72WuVMdwoNhcGEAM9kKu3GYHd7pLE4UCvVp4EvYh-EpIKWuY3UMitvFYKLio8OAKi6RKU8OosUNXGwdAq9Vn2vHN6cecIEttXiWdF2ajG7vLTmoFz0UCF2swHBwvQSR3UBV7zshegJswpNYNd0fN0PW5mqjIJph1F3k6qoCAoLEkqFWN9yu-N7dfTtu2voIW1sYz-ysigOJRE9hpXkNIHD7rOX6xklBSKbZ6IB6ok8PiyzLai8NC-k3qBXg",
+      "recipient_key_id": "hybrid-exp-a91d9b8e5076c4e2"
+    }
+  },
+  "open_now": "2026-12-13T00:00:00.000Z",
+  "vectors": [
+    {
+      "name": "hybrid-basic-01",
+      "description": "Experimental X25519+ML-KEM-768 stanza; fixed keys/randomness (TEST VALUES ONLY).",
+      "inputs": {
+        "payload": {
+          "hello": "hybrid",
+          "n": 1
+        },
+        "purpose": "test.hybrid-vector",
+        "approval_context": {
+          "approver": "test-vector",
+          "decision": "approve",
+          "ticket": 123
+        },
+        "created_at": "2026-12-12T00:00:00.000Z",
+        "expires_at": "2027-12-12T00:00:00.000Z",
+        "ephemeral_x25519_private_hex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f",
+        "mlkem_encaps_seed_hex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+        "salt_b64u": "UFFSU1RVVldYWVpbXF1eXw",
+        "nonce_b64u": "YGFiY2RlZmdoaWpr",
+        "wrap_nonce_b64u": "cHFyc3R1dnd4eXp7",
+        "dek_hex": "808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9f"
+      },
+      "expected_stanza": {
+        "stanza_version": "exp-1",
+        "type": "sev-hybrid-recipient-stanza",
+        "kem": "EXP-HYBRID-X25519-MLKEM768-HKDF-SHA256-v1",
+        "aead": "AES-256-GCM",
+        "experimental": true,
+        "compliance": "HPKE-inspired experimental prototype; not RFC 9180 HPKE, not X-Wing",
+        "recipient_key_id": "hybrid-exp-a91d9b8e5076c4e2",
+        "purpose": "test.hybrid-vector",
+        "approval_context": {
+          "approver": "test-vector",
+          "decision": "approve",
+          "ticket": 123
+        },
+        "created_at": "2026-12-12T00:00:00.000Z",
+        "expires_at": "2027-12-12T00:00:00.000Z",
+        "enc": {
+          "x25519_ephemeral_public_key": "eaYx7t4b-cmPEgMs3q3Q56B5OY_HhriMyEbsia-FpRo",
+          "mlkem768_ciphertext": "3o32n4sXHPT3O2c1C9aqiBYakkxS5QIRn2N8Hi1hhq3fyzJvE15gmVRQpFg7pO2P2I2Ta8pHlGENnhpHd_qGhveoGF6ZOUrT2AT5IAsJyJlAW27SyRPq0xm4oBJbvCjH9qIzL7pihxl6KllNdvleBXW28oAMCuceVZVDGJlIlvPmXwO_2l4FYW0nhcC8UdylpRB-4ua9U0_JzWGCW7qwOqc2QnD-Ly12UCl32GUF0DjWnASjHgQn_OHzXA0-pwKeZAQ9TZwoXQwXp96beBHJ_LeuXGAJbIN6Uw0VbmU_6FzVK5dkBuCkeHa3vB0Wi1zGp4uBJdKj8YcK4p9uHHqh47h_xBR7X-tcCbtSCY2zz2LFohMdurY6VZPfbX_Ab2KO7cb7qdR6uq108KRNGP0vZ3Vm7uJ5L6ToZMvvkGmFpy_73A-1LNV9N8X7eugiRyJkrZAi0cSrYORfZ4HRJiEQabtCETFPSg-Wyl_UtfQQcwyBq9HpTd1fCuNbehhty51-9U15GbHgIAZ_wJDSa4T3cccCeHaE4oQMO5h_RAhEd0ZjaFKPgctPrjPYWbfqz0y1NbrCYv9pl6Q8qfZc6NET67vQf7NRYiNBJJWR_tgm4-KyR1nXPEpVGaZocQ44hPMzoPYYGeXjQh8bFpMxVcyMlxJsAFh4hKQSfq-Wz-ykGdesNJrfsuy-o6y5iRFzBTNT3KZT710cbE-6r1lGWZQyCVX-a4ZZX7QD0AK0EfjQ7HFvGo4wSysN05V6qv3Gd7aK9jtiqBqofmjBnVDs__VP1kXmZKKFdRh7AQYitd0t8ZaDq3tGyQ2xXq9r44E1vBfAj2zEpN_d0cyLBrAQmeRJlcrqTyWBZVpVCAFmUGf9RvoPVAVbWBihnMkTfLPMRil6MODfURGAQwrpNMI8qhvXGw5zOaF7iIhOw-A9Tt7RxjJG0MdUlh_y6qXe7L7_jPhx-0luNVrQskCnuX4-BJlvD7fcS0W_F4kZBTC0hFshKrIBF80sXBQZkNQhLAd3jAmzwzbtBa2y8y9Iz9-2oxgakXwtJ49NpYupRl1K4k6R-vN8qFQJpQL5l-DxSDOWfHi265QSpPmuigS5RTqtiZ9OeD7l8G57Is9A6Zjdq_SXOWeDk-PRE4ucMP89YbyxGP8W_CkSGfOwEXUOPa2P5lG5DQK4V7tGOC6Gs9Mjn7sakhS5dYB9aIhn6QEdwBZkD2MYTMOaWsGHKMQpMjEhtX0YEy9cr9JbtJdt2uwDM1fTWojWE_RlOyYh21qr_nASHawjLZgNw4rLk-ertdT64M0FSmIp76EXAL2fV1CHTN7DHjW8xmXcDvFeuJNDWlEhZf6wi2tF0YdAYWVTLTyi2sAiAVyZTu5lL-NIRp4OOSnnn_yowoDeY-UaHn84D0v6UTYIoeLsAIRXC8jfYg2MXWZaNVYy2Pebex6VHtJ1ViasEVE"
+        },
+        "salt": "UFFSU1RVVldYWVpbXF1eXw",
+        "nonce": "YGFiY2RlZmdoaWpr",
+        "wrap_nonce": "cHFyc3R1dnd4eXp7",
+        "wrapped_dek": "En3u-me8vWn2d9U7_frcPQYP4ZBm03gMMoO0yQSFbSkuP0NvRjGXUGMqutYRrKO6",
+        "ciphertext": "5vQ3ClhHao5M6hKeiAwfID8FhdctdXe0v1yMSArQKH35zHIktCQbiQ"
+      }
+    },
+    {
+      "name": "hybrid-unicode-02",
+      "description": "Experimental stanza with unicode payload and different purpose/approval context (TEST VALUES ONLY).",
+      "inputs": {
+        "payload": {
+          "msg": "héllo 😀",
+          "nested": {
+            "a": [
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        "purpose": "test.hybrid-vector-2",
+        "approval_context": {
+          "approver": "test-vector",
+          "decision": "approve",
+          "scope": "unicode"
+        },
+        "created_at": "2026-12-12T01:00:00.000Z",
+        "expires_at": "2027-06-12T01:00:00.000Z",
+        "ephemeral_x25519_private_hex": "4142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f60",
+        "mlkem_encaps_seed_hex": "b0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecf",
+        "salt_b64u": "UVJTVFVWV1hZWltcXV5fYA",
+        "nonce_b64u": "YWJjZGVmZ2hpamts",
+        "wrap_nonce_b64u": "cXJzdHV2d3h5ent8",
+        "dek_hex": "8182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0"
+      },
+      "expected_stanza": {
+        "stanza_version": "exp-1",
+        "type": "sev-hybrid-recipient-stanza",
+        "kem": "EXP-HYBRID-X25519-MLKEM768-HKDF-SHA256-v1",
+        "aead": "AES-256-GCM",
+        "experimental": true,
+        "compliance": "HPKE-inspired experimental prototype; not RFC 9180 HPKE, not X-Wing",
+        "recipient_key_id": "hybrid-exp-a91d9b8e5076c4e2",
+        "purpose": "test.hybrid-vector-2",
+        "approval_context": {
+          "approver": "test-vector",
+          "decision": "approve",
+          "scope": "unicode"
+        },
+        "created_at": "2026-12-12T01:00:00.000Z",
+        "expires_at": "2027-06-12T01:00:00.000Z",
+        "enc": {
+          "x25519_ephemeral_public_key": "ZLEBsdC-WocEvQePmJUAH8A-jp-VIvGI3RKNmEbUhGY",
+          "mlkem768_ciphertext": "XMeWi_FzOlsSIrohAvDV_K0fyPM4FKrK7dc4bjmMZtQZukdzKdiKw7PDcJlkSR9w2fwKwVJHHx_cSxvJOI2MeQS7yDoqnaTvZdHpoh7Gb6hoRvXx3v4tdyTzsKkqnnaNGB-OjAu8DKJhEBsqCEC1s1lZEkVie6urEu1m689iyjBbbgjg4gUj6VGe1JjE4Ykh82Dhf6AVG8cSW8sgTgmnKheEJkA6HrpM-YgJ5CmZWT6TSCVuhdSSSVUX1q6OX0rp-CklCm_8oqW1Gk12l_AHf2hOgIkjZppAq-c9aSG0bK--hnhbXjqIzU3v0CR2qaEvIl2eBH34JCcX2gPeKQKM4W8J3MWfV_Sdu5hoGLBkvMAlQ-i7H1aX59p-XUhtksz7mKjhLiKv2RJvzr3Pk17C_wCTHIjF-1ESTxrUrzCoMbM1fCtCpRHNa3MekX_8MGaXGamHIn0tHMqwt50e0bRBcQ-84f8yYf_Fl_dQJPn1v0Zb2yFp01673NK3mz9h2H8cqAixpcbuAHxyJfgO8zKas_szmUStmLR6dEzDItpqM6htKUiSoxNjSJpLVCMUqqs12OWmkDCyt3uXWG3BvGpH2l_zZ5e2z-PrTZte6ARxiOEO9PhaSBTSrLc-fmubP2UDc4NtMIFXes0e384GB2qIN9uJW1RIYbBoS6A_PByLSkCbIJpGcJ3XCq9B5HiU9yu_QgyNDYJXQYDDqTi7EFAU4naSfye3cJWQpdUkUBDzk5clevWf6GjNdeY4EvmhlPP35KI0yh5TtU7lq2oh0KjBXFQKlRZDhnbjAtzP-8A_Ds04F1QLhtd3eVuT0mA79VJIpgvKBuodeDJB4TnWKORBtvBzRmyic1go4mlDbxfxBYOssCqa8Ahr537tsbkPs3QOdt8WlQEci_tlUYVQwZUGktydAww3LG57S152OwhdOcjgYArsOa6UW2yhIRWwS_YglevOO5RfD3BHoWu2jgARVIPesuA6hkKCnBrMZFbuLuWhLdMq-bzlFYFCT2UqoX_cOCjp6qYPpl6zQJfj0iOzg8NLp6MJefqhQBtxHkGkpYX8CNCX65zk1V_0a1dodeHflIU-F9LQWbALBLqy_AmIYljIDKKNAcgdnCqeBATxzlBIFL5j-eK7_qAuTb7x0PvxCPo5cLPihYRQs9U3T328F3K1Ar_xAWzCV3dk9YnKRKWWDwrEIScFI-pL0fZXSK2QGCCb9CVxvvoqwSTd3nEMBhSpE6rdiIn7ienS73CVNwVHkx2MMxUHtjKw9_ozu9bVxxuUmH0wyDiyotSDP4rcH4HmRvAMUG3pD1WANEc_zkVV8X_kvAgefWdk8Idv_OJHxLG1485pX2xEAD-mKi_X-9sKq83UxbpViLMcrPdmchVs8OolM5ytwq-aekV_XBmLs61d1Kyt4W4-JazYH_bh_R4KpAgRgzpQteUlF-xk2yU"
+        },
+        "salt": "UVJTVFVWV1hZWltcXV5fYA",
+        "nonce": "YWJjZGVmZ2hpamts",
+        "wrap_nonce": "cXJzdHV2d3h5ent8",
+        "wrapped_dek": "IyXIZQeGP82narSVU051tvhscafCAbBgHbJIw--LitAWiHRTbFcgwRFHa9jzHcED",
+        "ciphertext": "elvYcmG66AHlVDTdnhUSXOD3xZ0V6AjINj5y672KaaoYVJE1DIl6yd24in3_eJl0E6I7nwoxJfruDR-s"
+      }
+    }
+  ]
+}

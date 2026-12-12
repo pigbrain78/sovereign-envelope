@@ -305,3 +305,17 @@ cross-check, not by assertion. The cross-check script MUST
 observe counts directly from the test runners; a parse failure
 MUST fail the run (never default to zero). No conformance number
 may be derived by subtracting from a constant.
+
+## 11. Appendix (non-normative): experimental hybrid stanza
+
+An experimental hybrid recipient stanza (X25519 + ML-KEM-768)
+exists alongside this specification in `HYBRID-EXPERIMENTAL.md`,
+`typescript/src/hybrid.ts`, and `python/sovereign_envelope/hybrid.py`,
+with shared vectors in `fixtures/hybrid-vectors.json`. It is
+HPKE-inspired only: it is NOT RFC 9180 HPKE, NOT X-Wing, and NOT
+part of v2 conformance. Its KEM id
+(`EXP-HYBRID-X25519-MLKEM768-HKDF-SHA256-v1`) is not a registered
+v2 KEM; §6.1's `HYBRID-X25519-MLKEM768-v1` remains reserved and
+unimplemented, and a conformant v2 `open()` MUST continue to
+reject the experimental id as an unrecognized `kem`. Nothing in
+this appendix changes §§1–10.

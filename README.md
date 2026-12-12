@@ -14,8 +14,9 @@ The normative contract is [`SPEC.md`](SPEC.md). The reasoning behind
 it — threat model, key management, failure modes, interop table —
 is [`DESIGN.md`](DESIGN.md). Where the two disagree, `SPEC.md`
 governs. Two reference implementations are provided: Python
-(stdlib + `cryptography`) and TypeScript (Node `crypto`, stdlib only
-at runtime).
+(stdlib + `cryptography`) and TypeScript (Node `crypto`; the v2
+modules are stdlib-only at runtime, the experimental hybrid module
+adds exact-pinned `@noble/*` dependencies — see below).
 
 **Status: v1.0 reference implementation of an open spec. Not audited.**
 See the audit roadmap in `DESIGN.md` §12.4 for what each later stage
@@ -40,15 +41,15 @@ may claim.
 
 ```bash
 cd python
-~/workspace/venvs/main-venv/bin/python -m pytest tests -q   # 68 tests
+~/workspace/venvs/main-venv/bin/python -m pytest tests -q   # 80 tests (68 v2 + 12 experimental hybrid)
 ```
 
 ### TypeScript
 
 ```bash
 cd typescript
-npm install            # dev dependencies only: tsx, typescript, @types/node
-npm test               # node:test, 65 tests
+npm install            # dev: tsx, typescript, @types/node; runtime (hybrid only): @noble/*
+npm test               # node:test, 77 tests (65 v2 + 12 experimental hybrid)
 npm run typecheck      # tsc --noEmit
 ```
 
@@ -72,7 +73,8 @@ Proves Python seals → TypeScript opens and the reverse, both
 implementations reproduce every positive vector byte-for-byte,
 a mixed Python/TypeScript chain verifies under both (same
 `broken_at` on a tampered copy), and negative vectors fail
-identically in both. Counts are observed directly from the test
+identically in both, and the experimental hybrid stanza cross-seals
+both ways. Counts are observed directly from the test
 runners; a parse failure fails the run.
 
 ## Usage
@@ -194,6 +196,39 @@ headers). The spec has now been corrected to state the wrap AAD
 explicitly (`SPEC.md` §5–§6.2, `DESIGN.md` §6.5 and decision log
 item 13), so D1 is closed, not open.
 
+## Experimental hybrid recipient stanza (X25519 + ML-KEM-768)
+
+**Experimental prototype, HPKE-inspired only — NOT RFC 9180 HPKE
+and NOT X-Wing, and not part of v2 conformance.** See
+[`HYBRID-EXPERIMENTAL.md`](HYBRID-EXPERIMENTAL.md) for the full
+construction, labelling, fail-closed behaviour, and limits, and
+`SPEC.md` §11 for its non-normative status. In short: a
+single-shot stanza (`typescript/src/hybrid.ts`,
+`python/sovereign_envelope/hybrid.py`) seals to a recipient's
+X25519 + ML-KEM-768 keys; `purpose`, `approval_context`, and
+`expires_at` are required and bound into the HKDF info and both
+AEAD AADs, so wrong recipient, altered purpose/approval context,
+and expiry all fail closed with no plaintext released. The v2
+envelope opener still rejects the experimental KEM id. Shared
+vectors: `fixtures/hybrid-vectors.json` (TEST VALUES ONLY;
+TypeScript reproduces them byte-for-byte, Python opens the same
+stanzas — `cryptography` has no seeded ML-KEM encapsulation).
+
+```bash
+~/workspace/venvs/main-venv/bin/python python/hybrid_demo.py  # both directions, temp-dir keys
+```
+
+Dependencies (exact-pinned in `typescript/package.json` /
+`package-lock.json`; `node_modules/`, caches, and demo/hybrid
+private keys are gitignored and never committed):
+
+| Dependency | Version | License |
+|---|---|---|
+| `@noble/post-quantum` | 0.8.0 | MIT |
+| `@noble/curves` | 2.5.0 | MIT |
+| `@noble/hashes` (transitive) | 2.5.0 | MIT |
+| `cryptography` (Python) | >=51, verified 51.0.1 | Apache-2.0 OR BSD-3-Clause |
+
 ## Layout
 
 ```
@@ -204,11 +239,11 @@ SovereignEnvelope/
     sovereign_envelope/  # canonical.py, keys.py, envelope.py, vectors.py, cli.py
     tests/               # pytest
     demo.py
-  typescript/            # reference implementation (Node crypto, stdlib only)
+  typescript/            # reference implementation (Node crypto; hybrid adds @noble/*)
     src/                 # canonical.ts, keys.ts, envelope.ts, vectors.ts, cli.ts
     tests/               # node:test
-  fixtures/              # vectors.json, negative-vectors.json (TEST VALUES ONLY)
-  tools/                 # cross-check.sh, generate_vectors.py
+  fixtures/              # vectors.json, negative-vectors.json, hybrid-vectors.json (TEST VALUES ONLY)
+  tools/                 # cross-check.sh, generate_vectors.py, generate_hybrid_vectors.ts
   demo/                  # demo output (keys/ is gitignored)
 ```
 
